@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e2e6e9" id="meta-theme-color" />
+    <title>Primers — Học Kỹ Thuật Thực Chiến Trực Quan</title>
+    <meta
+      name="description"
+      content="Nền tảng học kỹ thuật phần mềm thực chiến qua mô phỏng Isometric và phân tích luồng hệ thống từng bước."
+    />
+    <script>
+      (function () {
+        try {
+          var h = location.hash || '#/';
+          var app = h.startsWith('#/war-rooms')
+            ? 'war-rooms'
+            : h.startsWith('#/trace-explorer')
+              ? 'trace-explorer'
+              : 'hub';
+          var saved = localStorage.getItem('whd:theme:' + app);
+          var theme = saved || (app === 'trace-explorer' ? 'dark' : 'light');
+          document.documentElement.dataset.app = app;
+          document.documentElement.dataset.theme = theme;
+          var lang = localStorage.getItem('whd:lang') || 'vi';
+          document.documentElement.lang = lang;
+          document.documentElement.dataset.lang = lang;
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
